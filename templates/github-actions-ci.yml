@@ -1,0 +1,26 @@
+# Copy to: <repo>/.github/workflows/ci.yml
+# Adjust job steps for your stack (Node, Gradle, .NET, etc.).
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Placeholder (replace)
+        run: |
+          echo "Replace this step with install, build, and test commands for this project."
+          if [ -f package.json ]; then echo "Hint: use actions/setup-node and npm ci / npm test"; fi
+          if [ -f gradlew ]; then echo "Hint: use actions/setup-java and ./gradlew test"; fi
